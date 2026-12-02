@@ -51,10 +51,21 @@ def Index(request):
     else:
         directions = FieldOfStudy.objects.none()
 
+
+    ordering = request.GET.get('ordering', 'new')
+
+    if ordering == 'old':
+        directions = directions.order_by('date_create')
+    else:
+        directions = directions.order_by('-date_create')
+
     return render(
         request,
         'dashboard/index.html',
-        {'directions': directions }
+        {
+            'directions': directions ,
+            'ordering':ordering,
+        }
     )
 
 @login_required
