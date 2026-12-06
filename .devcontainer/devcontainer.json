@@ -1,0 +1,12 @@
+{
+  "name": "AI Study Tracker",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Django development server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "python -m pip install -r requirements.txt && python -c 'from pathlib import Path; import secrets; p=Path(\".env\"); p.exists() or p.write_text(\"SECRET_KEY=\"+secrets.token_urlsafe(50)+\"\\n\")' && python manage.py migrate"
+}
