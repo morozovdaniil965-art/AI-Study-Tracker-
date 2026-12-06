@@ -73,7 +73,7 @@ def CreateFieldOfStudy(request):
 
     if request.method == 'POST':
 
-        form = FieldOfStudyForm(request.POST, request.FILES)
+        form = FieldOfStudyForm(request.POST, request.FILES, user=request.user)
 
         if form.is_valid():
 
@@ -89,6 +89,6 @@ def CreateFieldOfStudy(request):
 
 
     else:
-        form = FieldOfStudyForm()
+        form = FieldOfStudyForm(user=request.user)
 
     return render(request,'dashboard/create_subject.html',{'form':form})
