@@ -51,14 +51,16 @@ class FieldOfStudyForm(forms.ModelForm):
             title = title.strip()
             cleaned_data['title'] = title
 
-            # Проверяем дубликат только среди направлений этого пользователя
-            duplicates = FieldOfStudy.objects.filter(
+            existing_titles = FieldOfStudy.objects.filter(
                 user=self.user,
-                title__iexact=title,
-            )
+            ).values_list('title', flat=True)
 
-            if self.user and duplicates.exists():
+            if self.user and any(
+                    existing.strip().casefold() == title.casefold()
+                    for existing in existing_titles
+            ):
                 self.add_error('title', 'Такое направление уже есть.')
+
 
         icon_type = cleaned_data.get('icon_type')
         image_icon = cleaned_data.get('image_icon')
