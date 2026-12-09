@@ -46,15 +46,26 @@ def Index(request):
                 ),
             )
         )
-        for direction in directions:
-            direction.display_icon = ICON_MAP.get(direction.image_icon, '')
     else:
         directions = FieldOfStudy.objects.none()
+
+    ordering = request.GET.get('ordering', 'new')
+    if ordering == 'old':
+        directions = directions.order_by('date_create')
+    else:
+        ordering = 'new'
+        directions = directions.order_by('-date_create')
+
+    for direction in directions:
+        direction.display_icon = ICON_MAP.get(direction.image_icon, '')
 
     return render(
         request,
         'dashboard/index.html',
-        {'directions': directions }
+        {
+            'directions': directions ,
+            'ordering':ordering,
+        }
     )
 
 @login_required
@@ -62,7 +73,7 @@ def CreateFieldOfStudy(request):
 
     if request.method == 'POST':
 
-        form = FieldOfStudyForm(request.POST, request.FILES)
+        form = FieldOfStudyForm(request.POST, request.FILES, user=request.user)
 
         if form.is_valid():
 
@@ -78,6 +89,6 @@ def CreateFieldOfStudy(request):
 
 
     else:
-        form = FieldOfStudyForm()
+        form = FieldOfStudyForm(user=request.user)
 
     return render(request,'dashboard/create_subject.html',{'form':form})
