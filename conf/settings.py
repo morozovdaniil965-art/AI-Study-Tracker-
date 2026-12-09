@@ -25,6 +25,18 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+CSRF_TRUSTED_ORIGINS = []
+if DEBUG:
+    # Codespaces may submit POST requests with this local origin.
+    CSRF_TRUSTED_ORIGINS.append('https://localhost:8000')
+
+    codespace_name = os.getenv('CODESPACE_NAME')
+    forwarding_domain = os.getenv('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN')
+    if codespace_name and forwarding_domain:
+        CSRF_TRUSTED_ORIGINS.append(
+            f'https://{codespace_name}-8000.{forwarding_domain}'
+        )
+
 ALLOWED_HOSTS = [
     "*",
 ]

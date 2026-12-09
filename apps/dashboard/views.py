@@ -46,18 +46,18 @@ def Index(request):
                 ),
             )
         )
-        for direction in directions:
-            direction.display_icon = ICON_MAP.get(direction.image_icon, '')
     else:
         directions = FieldOfStudy.objects.none()
 
-
     ordering = request.GET.get('ordering', 'new')
-
     if ordering == 'old':
         directions = directions.order_by('date_create')
     else:
+        ordering = 'new'
         directions = directions.order_by('-date_create')
+
+    for direction in directions:
+        direction.display_icon = ICON_MAP.get(direction.image_icon, '')
 
     return render(
         request,
