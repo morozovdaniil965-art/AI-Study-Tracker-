@@ -226,6 +226,20 @@
                     <h2>
                         Мои направления
                     </h2>
+                    <form method="GET">
+
+                        <select name="ordering">
+
+                            <option value="new" {% if ordering == "new" %} selected {% endif %} > Сначала новые    </option>
+
+                            <option value="old" {% if ordering == "old" %} selected {% endif %}>  Сначала старые  </option>
+
+
+                        </select>
+
+                        <button type="submit"> Применить фильтры </button>
+                    </form>
+
 
                     <a href="{% url 'dashboard:create_subject' %}">
                         Добавить направление +
