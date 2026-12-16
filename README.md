@@ -7,7 +7,7 @@ AiStudyTracker — учебный проект для работы с учебн
 Для работы проекта необходимы:
 
 Python 3.12+
-Django
+Django 6.1.1
 Git
 Установка и запуск
 Клонировать репозиторий:
@@ -24,7 +24,7 @@ python -m venv .venv
 
 Для Windows PowerShell:
 
-..venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 
 Для Windows CMD:
 
@@ -38,6 +38,16 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 
+В `requirements.txt` включён Pillow: он нужен Django для проверки и обработки полей `ImageField`.
+
+Создать локальный файл `.env` с секретным ключом. Сгенерируйте ключ командой:
+
+```bash
+python -c "from pathlib import Path; import secrets; p=Path('.env'); p.exists() or p.write_text('SECRET_KEY=' + secrets.token_urlsafe(50) + '\\n')"
+```
+
+Команда создаст `.env` в корне проекта, только если файла ещё нет. Не добавляйте `.env` и его содержимое в Git: файл уже указан в `.gitignore`. В GitHub Codespaces ключ для разработки создаётся автоматически при первоначальной настройке контейнера.
+
 Применить миграции базы данных:
 
 python manage.py migrate
@@ -49,6 +59,8 @@ python manage.py runserver
 После запуска проект доступен по адресу:
 
 http://127.0.0.1:8000/index/
+
+В GitHub Codespaces откройте forwarded URL порта `8000`, затем перейдите на `/index/` (например, `https://<forwarded-url>/index/`).
 
 ## Запуск в GitHub Codespaces
 
