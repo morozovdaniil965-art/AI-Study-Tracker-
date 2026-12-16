@@ -22,6 +22,9 @@ load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
+# Codespaces serves the app over HTTPS; local development usually uses HTTP.
+SESSION_COOKIE_SECURE = bool(os.getenv('CODESPACE_NAME'))
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
